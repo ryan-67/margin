@@ -18,18 +18,31 @@ Node 20 or newer.
 git clone https://github.com/ryan-67/margin.git
 cd margin
 npm install
+npm run build
 npm test
 ```
+
+`dist/` is generated locally and is not committed. Run `npm run build` or `npm test` before the CLI.
 
 Run it from the checkout:
 
 ```bash
+npm install && npm run build
+node dist/cli.js demo --no-serve
+```
+
+Or, after tests (which also compile):
+
+```bash
+npm test
 node dist/cli.js demo --no-serve
 ```
 
 Or link the binary:
 
 ```bash
+npm install
+npm run build
 npm link
 margin demo --no-serve
 ```
@@ -39,6 +52,7 @@ margin demo --no-serve
 The sample is a fictional Harbor session. No API key. No network.
 
 ```bash
+npm run build
 margin demo
 ```
 
@@ -47,13 +61,15 @@ That prints the proof, writes `margin-report.html`, and serves the visual report
 Offline, skip the server:
 
 ```bash
+npm run build
 margin demo --no-serve
 open margin-report.html
 ```
 
-Inspect the bundled clippings as files that were sent to a model:
+Inspect the bundled clippings as files that were sent to a model. Build first if `dist/` is missing:
 
 ```bash
+npm run build
 margin inspect samples/clippings
 margin report samples/harbor-session.json --out harbor.html
 margin trim samples/harbor-session.json --out harbor-trim.json
@@ -100,7 +116,7 @@ Suggested trim  — task instructions stay
   9,604 → 1,581 estimated tokens.
 ```
 
-Run `margin demo --no-serve` for the live counts. They are estimates from the heuristic, and they can shift if the sample is regenerated.
+Run `npm run build && node dist/cli.js demo --no-serve` for the live counts. They are estimates from the heuristic, and they can shift if the sample is regenerated.
 
 The visual report is a typeset sheet: a token measure down the left, the galley in the middle, margin notes on the right, and the cut at the foot. Click a slip to read it.
 
