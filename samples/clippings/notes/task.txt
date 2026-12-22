@@ -1,0 +1,3 @@
+Fix Harbor timezone handling for America/New_York on 8 March 2026.
+Keep the CLI flags. Do not rewrite the harmonic parser.
+The March fixture still expects daylight offset -240 after the civil clock jumps.
