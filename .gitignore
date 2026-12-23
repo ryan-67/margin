@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-test/
+margin-report.html
+margin-trim.json
+*.log
+.DS_Store
+coverage/
